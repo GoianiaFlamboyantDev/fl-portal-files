@@ -1,0 +1,4 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Horario local do container, configurado por TZ. Nao remove trabalhos ativos.
+0 5 * * * root /usr/local/bin/node /usr/src/app/scripts/cleanup-temp.js >> /proc/1/fd/1 2>> /proc/1/fd/2

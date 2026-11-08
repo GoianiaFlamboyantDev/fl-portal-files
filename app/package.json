@@ -1,0 +1,23 @@
+{
+  "name": "fl-portal-files",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Entrega documental identificada e criptografada, com streaming e log substitu\u00edvel",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node scripts/check.js",
+    "test": "node --test test/*.test.js",
+    "token:dev": "node scripts/create-dev-token.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "adm-zip": "0.6.1",
+    "officecrypto-tool": "0.0.19",
+    "pg": "8.23.1",
+    "cfb": "1.2.2"
+  }
+}

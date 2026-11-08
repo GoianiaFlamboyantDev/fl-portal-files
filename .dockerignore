@@ -1,0 +1,16 @@
+.env
+.git
+.DS_Store
+app/node_modules
+logs
+certs
+outputs
+*.zip
+
+.env.*
+!.env.example
+java/target
+
+# Metadados do macOS em compartilhamentos de rede
+**/._*
+**/.DS_Store

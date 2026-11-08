@@ -1,0 +1,157 @@
+{
+  "routes": [
+    {
+      "host": "${APISIX_DOMINIO_PRINCIPAL}",
+      "uris": [
+        "/files",
+        "/files/*"
+      ],
+      "plugins": {
+        "proxy-rewrite": {
+          "headers": {
+            "set": {
+              "X-Forwarded-Port": "$server_port",
+              "X-Forwarded-Proto": "$scheme",
+              "X-Request-ID": "$request_id"
+            }
+          }
+        }
+      },
+      "upstream": {
+        "type": "roundrobin",
+        "scheme": "${APISIX_PORTAL_FILES_SCHEME}",
+        "pass_host": "pass",
+        "timeout": {
+          "connect": 10,
+          "send": 3600,
+          "read": 3600
+        },
+        "nodes": {
+          "${APISIX_PORTAL_FILES_HOST}:${APISIX_PORTAL_FILES_PORT}": 1
+        }
+      },
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "id": "portal-files-download"
+    },
+    {
+      "host": "${APISIX_DOMINIO_PRINCIPAL}",
+      "uris": [
+        "/files-health"
+      ],
+      "plugins": {
+        "proxy-rewrite": {
+          "headers": {
+            "set": {
+              "X-Forwarded-Port": "$server_port",
+              "X-Forwarded-Proto": "$scheme",
+              "X-Request-ID": "$request_id"
+            }
+          },
+          "uri": "/health"
+        }
+      },
+      "upstream": {
+        "type": "roundrobin",
+        "scheme": "${APISIX_PORTAL_FILES_SCHEME}",
+        "pass_host": "pass",
+        "timeout": {
+          "connect": 10,
+          "send": 30,
+          "read": 30
+        },
+        "nodes": {
+          "${APISIX_PORTAL_FILES_HOST}:${APISIX_PORTAL_FILES_PORT}": 1
+        }
+      },
+      "methods": [
+        "GET"
+      ],
+      "id": "portal-files-health"
+    },
+    {
+      "host": "${APISIX_DOMINIO_PRINCIPAL}",
+      "uris": [
+        "/files-ready"
+      ],
+      "plugins": {
+        "proxy-rewrite": {
+          "headers": {
+            "set": {
+              "X-Forwarded-Port": "$server_port",
+              "X-Forwarded-Proto": "$scheme",
+              "X-Request-ID": "$request_id"
+            }
+          },
+          "uri": "/ready"
+        }
+      },
+      "upstream": {
+        "type": "roundrobin",
+        "scheme": "${APISIX_PORTAL_FILES_SCHEME}",
+        "pass_host": "pass",
+        "timeout": {
+          "connect": 10,
+          "send": 30,
+          "read": 30
+        },
+        "nodes": {
+          "${APISIX_PORTAL_FILES_HOST}:${APISIX_PORTAL_FILES_PORT}": 1
+        }
+      },
+      "methods": [
+        "GET"
+      ],
+      "id": "portal-files-ready"
+    },
+    {
+      "host": "${APISIX_DOMINIO_PRINCIPAL}",
+      "uris": [
+        "/files-api/v1/jobs",
+        "/files-api/v1/jobs/*"
+      ],
+      "plugins": {
+        "proxy-rewrite": {
+          "headers": {
+            "set": {
+              "X-Forwarded-Port": "$server_port",
+              "X-Forwarded-Proto": "$scheme",
+              "X-Request-ID": "$request_id"
+            }
+          },
+          "regex_uri": [
+            "^/files-api(/v1/jobs(?:/.*)?)$",
+            "$1"
+          ]
+        }
+      },
+      "upstream": {
+        "type": "roundrobin",
+        "scheme": "https",
+        "pass_host": "pass",
+        "timeout": {
+          "connect": 10,
+          "send": 30,
+          "read": 30
+        },
+        "nodes": {
+          "${APISIX_PORTAL_FILES_HOST}:${APISIX_PORTAL_FILES_PORT}": 1
+        }
+      },
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "vars": [
+        [
+          "scheme",
+          "==",
+          "https"
+        ]
+      ],
+      "id": "portal-files-api"
+    }
+  ]
+}

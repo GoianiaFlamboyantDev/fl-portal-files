@@ -1,0 +1,7 @@
+services:
+  proxy:
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${FILES_HTTPS_PORT:-443}:443"
+      - "${FILES_API_BIND:-127.0.0.1}:${FILES_API_PORT:-9443}:9443"
+    volumes:
+      - ./nginx/https.conf:/etc/nginx/conf.d/default.conf:ro

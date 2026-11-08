@@ -1,0 +1,28 @@
+{
+    "files": {
+        "app/src/audit/adapters/file.js": "f644cb0a2f61a2cf2d16cc8567d46b120682e6ae13090996a5d4e0b2322c339c",
+        "app/src/audit/adapters/postgres.js": "bad621133460621630a0a4ecc72f670af22d2a6ad5c08780efd42db777405339",
+        "app/src/audit/logDeArquivo.js": "486d29cd9529d7bf3578563840b79eb49072152eb32aabc23758c4010a121e61",
+        "app/src/documents/pdf.js": "3a3cca77fcfeecd32731264cde88b6bc4868bbe0a56b015c0e90df18ab37fdb7",
+        "app/src/jobs/manager.js": "902de2674dd30463d8a141a00e3af73a8286bde6a6db757d43024a5fa9d6513f",
+        "app/src/server.js": "def1e7566c159e8de412b75cc91ceb7b5c067a0b2d5a0ce89ed610d47c354313",
+        "app/src/workers/prepare.js": "f9bf3bd45dca8248589e6955ea4c9ba6d80347ba57a0170d1ab1af7af9458c00",
+        "app/test/lifecycle.test.js": "408905cc7b35b402bc75a3ef4fa37cc9a3b0e70db8d184b85d6341f5689350d6",
+        "app/test/pdf.test.js": "6c70daef25c4566f321fe55c49a9569964dcb69af45d723d30de39eec5b3559d",
+        "app/test/protection-origin.test.js": "660cde902ff5f2621a963e14cb9a5b263f19d85dcb43caa859aef1c6828126b2",
+        "especificacao_ia/00 - texto explicativo.md": "9ae547b1e7fd54d17131d36381ac198cc8765cd65af40eeed0aadd8cc9327b72",
+        "especificacao_ia/07 - processamento-documental.md": "fbab99f33ed2e4425bc06df1a91c591132e4ee5ff69f1c0a00acb9407299b688",
+        "especificacao_ia/09 - fila-auditoria-retencao.md": "bff15e157d8dca10956ab4d082f1a30c4e10c6b15314fba5593629a903711826",
+        "especificacao_ia/10 - sch_log.tb_arquivo_log.sql": "1d381440d8bb8854c92ef706bb162637ff103e58153073459683857eeadfdb01",
+        "especificacao_ia/12 - gravacao-log-adaptadores.md": "197d5ad720986203d5901fb01ed7850e02e1c4fda7503b728c502d542efa13c6",
+        "especificacao_ia/21 - originais-com-senha-preservada.md": "d06768234b1cdb8f7c054f1f50044bcd1a7b9dccbe7528aece28fe72ba22c508",
+        "especificacao_ia/22 - pdf-e-motivo-preservacao.md": "ca22fdf00cc1837d504ed3075c51086d4ba693dd672c655dee37acff5c72db24",
+        "especificacao_ia/23 - motivo-preservacao-pdf.sql": "062bfe4115cfc6b699d83d958af919937ebc6fafbe8c902d7ee240567d4f5238",
+        "java/pom.xml": "13d1e2bed5606003fa91c294121d1277354bb373301ec7c4237b3ffbcf42bafa",
+        "java/src/main/java/org/fl/portalfiles/Identify.java": "569f455988023557abde13fba781f409330df5636ebd2c289419e21b4f457ff1",
+        "java/src/main/java/org/fl/portalfiles/PdfPrepare.java": "8ab7814144c646b8998a44381b48d84c65b01296abb0171caa07e9318328520b",
+        "java/src/main/java/org/fl/portalfiles/PdfSelfTest.java": "4a767b064725eebf23039aaa39f8a9651cf9ccf43c44dda1da4f2e9425ad2a45"
+    },
+    "database_migration": "portal_files_07_motivo_preservacao_pdf.sql",
+    "pdfbox_version": "3.0.8"
+}
