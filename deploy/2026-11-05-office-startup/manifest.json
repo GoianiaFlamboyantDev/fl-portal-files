@@ -1,0 +1,33 @@
+{
+    "files": {
+        ".env.example": "6a54b4ffa1d9bea1e23a22ab4fee3ac33071402fe065ab246ecc32da23a963a4",
+        "app/package-lock.json": "2ab95031f488bdb9ffe0669e2e546950342cb8012fd380160cc65018fb8cc867",
+        "app/package.json": "f463963fbc9e8e2849b700088dcc956cd4bc5cb17935f497e8b55a2f3e97602d",
+        "app/src/config/env.js": "3022aee945f17cb18430b4e60821c96a07c00102055b771b0401468f5589c53a",
+        "app/src/documents/office-worker.js": "e882619c588505443db94282e203ac0ffa88f106094c98a017f48ae7bf59aede",
+        "app/src/documents/xls.js": "16637d2f9171892fccd5844ba3c2bd4107b02fd60e9d6ce12603d6c8786b6bab",
+        "app/src/jobs/manager.js": "3b08f88f5ac07208e14c67b500e7b322d0491824db3430081574659c4420f4fe",
+        "app/src/workers/prepare.js": "a45b06fc29e1395f1aeb181e4e3d834985902ee69251a7438587407c2d812776",
+        "app/test/office-pipeline.test.js": "b7a5344edafad3ce1fcb13647efecc0e8c60dcc23f79264462f61def1c84844a",
+        "app/test/office-worker.test.js": "1cbfddacc0e6919384e3bf1d220897faa3922f00b9fc8e0617f6a62ad32a15d7",
+        "app/test/xls.test.js": "b15b9e6b15ab1d907ad65e1763a5add0588c5ae871fa0361ecd2ae071a0b4c58",
+        "docker-compose.yml": "cce4cae45b5dc499d358d28db926e5c7148d5d2ae2ac0a60823015d66d8112a4",
+        "especificacao_ia/01 - diretivas.md": "9aaa84b6aa181fc34c8bad4af4f2479f2eda179c8a7c1f235f40a173b5b389ac",
+        "especificacao_ia/07 - processamento-documental.md": "d676f5d7b3a3a8d0fbb440d5e3fb83fdd72e5d037c00966a4a06ef6bdb448f4f",
+        "especificacao_ia/17 - api-https-padrao-e-apisix.md": "3d027fc66e6b708d69191fe1cb332f2d97e36a7a3e579d7c74e60f259107099c",
+        "especificacao_ia/25 - worker-libreoffice-isolado.md": "a4f745569ede22cb1d5ebb195e5e1338244f16caf778e129b67537ae92f2c22e",
+        "especificacao_ia/evidencias/2026-11-05-api-502.md": "ab27ffa14e019bc1d09bee7b12fd71c511e48e1bb6d1e3ac73270ae79711d325",
+        "especificacao_ia/evidencias/2026-11-05-office-startup.json": "cb43f27430a25371b8d40e01cc6f24bd0b023873d4bbc59060f8e070888c8310",
+        "especificacao_ia/evidencias/2026-11-05-office-startup.md": "49672c94a242e51cdfbd41d8ccbab592612236aea52080fabd691f1147bada00",
+        "java/src/main/java/org/fl/portalfiles/Identify.java": "75349c4604b416881197b16d9612636b3f89923b007ef15a78061c1cc6cd2e53",
+        "office-worker/Dockerfile": "b4c8e03a3c04afd855d9f4b8817a8799e5a1875c95fdba5cb0db1b98c4b6c159",
+        "office-worker/convert.py": "9408d0b3365ee6c3a68166e488b7ee07fde821cf6358d8ff5fa98d26bf4b359c",
+        "office-worker/entrypoint.sh": "e36d00c80b378e51f71a58fe83766ac9e32e1c130e42f9735f77dcc147d008b9",
+        "office-worker/env.defaults": "30ca4deaaedc7a77cdbc19af90e531174af351e609b5aada60b3b16fa07e3769",
+        "office-worker/health.py": "7dd457cc38995aef782cf79ece599d1ac152c4b5e31468b9a712031cc5a759fb",
+        "office-worker/server.py": "c059ef812cf252d409a6039a4cccde721f502186d54454316a391ead1950b63c",
+        "scripts/office-test-fixtures.py": "f5fbed3421b1fd2569c50713b39226366ecbf3857e1fbd5f0faa2c9873baf510",
+        "scripts/validate-office-worker.py": "02e9510c17307513d730aa50e9bb4f1271d0be7b64c51d8a322202b65d2338ce",
+        "web-server.sh": "2cb0181590926a188d9564cd163b9fb704b6b27bdac2f19122293d09c4065b19"
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "before": {
+        "ok": true,
+        "active": false,
+        "queued": 0,
+        "completed": 0,
+        "restarts": 0,
+        "office_pid": 15,
+        "memory_bytes": 68734976
+    },
+    "conversions": [
+        {
+            "ok": true,
+            "size": 12800,
+            "sha256": "dc1672c2f74e7c5be202bf37306cf498289002088b36178817aff83e1c8e69f4",
+            "validation_pages": 1,
+            "validation": "render_and_password",
+            "duration_ms": 1420,
+            "started_at": 1793878087.0558171,
+            "finished_at": 1793878088.4758632,
+            "http_status": 200,
+            "elapsed_seconds": 1.423
+        },
+        {
+            "ok": true,
+            "size": 12800,
+            "sha256": "8a773f720473c092f474571e3facf2fe870fda6c8d790f55e994fde569919358",
+            "validation_pages": 1,
+            "validation": "render_and_password",
+            "duration_ms": 1464,
+            "started_at": 1793878088.480157,
+            "finished_at": 1793878089.943892,
+            "http_status": 200,
+            "elapsed_seconds": 1.467
+        }
+    ],
+    "after": {
+        "ok": true,
+        "active": false,
+        "queued": 0,
+        "completed": 2,
+        "restarts": 0,
+        "office_pid": 15,
+        "memory_bytes": 74321920
+    },
+    "limits": {
+        "Memory": 536870912,
+        "MemorySwap": 1073741824,
+        "NanoCpus": 500000000
+    },
+    "container_healthy": true,
+    "main_api_healthy": true
+}

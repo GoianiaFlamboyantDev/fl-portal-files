@@ -1,0 +1,17 @@
+__APP_DIR__/logs/nginx/*.log {
+    daily
+    rotate __ROTATE_COUNT__
+    maxsize __MAX_SIZE__
+    missingok
+    notifempty
+    compress
+    delaycompress
+    dateext
+    dateformat -%Y-%m-%d
+    su root root
+    create 0640 root root
+    sharedscripts
+    postrotate
+        __DOCKER_BIN__ kill -s USR1 __PROXY_CONTAINER_NAME__ >/dev/null 2>&1 || true
+    endscript
+}

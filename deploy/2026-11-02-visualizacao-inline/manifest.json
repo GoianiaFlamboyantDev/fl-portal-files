@@ -1,0 +1,9 @@
+{
+    "files": {
+        "app/src/server.js": "15ec26b9fea6e52355703c0c2fa0aa557237e133ef597f0e3188b887d498c8e9",
+        "app/src/utils/http.js": "a6edb2aa2f7c2c6ab358aadc8b16ab3ec967778fdb9821239dd55c17090b6992",
+        "especificacao_ia/24 - visualizacao-stream.md": "c1b07ae36ef03d4a741d6db35ad6bcc2031770a5aa0814d938f424b66be8f682",
+        "app/test/inline.test.js": "4aeeb8d25eb596bc5ea7d5b1ee43f0529e0f0c406ac4359b75022e5fcea5f90a",
+        "app/test/pdf.test.js": "3e8828c45f176bad9b51bc8b4b242cd47d225af51ae7cfe0559fe98fe75a137e"
+    }
+}

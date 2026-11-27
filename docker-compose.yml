@@ -1,0 +1,117 @@
+name: ${COMPOSE_PROJECT_NAME:-fl-portal-files}
+
+services:
+  files:
+    container_name: ${COMPOSE_PROJECT_NAME:-fl-portal-files}
+    build: {context: ., dockerfile: Dockerfile}
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3010
+      FILES_DATA_ROOT: /var/lib/portal-files
+      TZ: ${TZ:-America/Sao_Paulo}
+    expose: ['3010']
+    extra_hosts:
+      - "srv-nextcloud:${ALIAS_SRV_NEXTCLOUD:-127.0.0.1}"
+      - "srv-synology:${ALIAS_SRV_SYNOLOGY:-127.0.0.1}"
+      - "srv-portal:${ALIAS_SRV_PORTAL:-127.0.0.1}"
+      - "srv-db_portal:${ALIAS_SRV_DB_PORTAL:-127.0.0.1}"
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - files-data:/var/lib/portal-files
+      - office-exchange:/var/lib/office-exchange
+      - ${FILES_LOCAL_SOURCE_ROOT:-/mnt/synology}:/mnt/synology:ro
+    mem_limit: ${FILES_MEMORY_LIMIT:-1536m}
+    cpus: ${FILES_CPU_LIMIT:-2}
+    ulimits:
+      nofile: {soft: '${NOFILE_SOFT_LIMIT:-65535}', hard: '${NOFILE_HARD_LIMIT:-65535}'}
+    logging: {driver: json-file, options: {max-size: '${LOG_MAX_SIZE:-20m}', max-file: '${LOG_MAX_FILE:-5}'}}
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3010/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  office-worker:
+    container_name: ${COMPOSE_PROJECT_NAME:-fl-portal-files}-office-worker
+    build: {context: ., dockerfile: office-worker/Dockerfile}
+    restart: unless-stopped
+    init: true
+    network_mode: none
+    read_only: true
+    cpus: ${FILES_OFFICE_CPU_LIMIT:-0.5}
+    mem_limit: ${FILES_OFFICE_MEMORY_LIMIT:-512m}
+    memswap_limit: ${FILES_OFFICE_MEMSWAP_LIMIT:-1g}
+    pids_limit: ${FILES_OFFICE_PIDS_LIMIT:-96}
+
+    # Reduz a chance de o Kernel do host matar o LibreOffice durante o estresse de swap
+    oom_score_adj: -500
+
+    cap_drop: [ALL]
+    # Mantidos privilégios necessários para o gosu/tini operarem sem 'Operation not permitted'
+    cap_add: [CHOWN, SETUID, SETGID, SYS_PTRACE, KILL]
+
+    security_opt:
+      - seccomp=unconfined
+
+    environment:
+      OFFICE_QUEUE_CAPACITY: ${FILES_OFFICE_QUEUE_CAPACITY:-5}
+      OFFICE_QUEUE_TIMEOUT_SECONDS: ${FILES_OFFICE_QUEUE_TIMEOUT_SECONDS:-60}
+      # Aumentado para 300s (5 min) para suportar o tempo de gravação/paginação de arquivos de 400MB via Swap
+      OFFICE_TIMEOUT_MAX_SECONDS: ${FILES_OFFICE_TIMEOUT_MAX_SECONDS:-300}
+      # Ajustado para aceitar uploads de até ~400MB (419430400 bytes)
+      OFFICE_MAX_INPUT_BYTES: ${FILES_MAX_INPUT_BYTES:-419430400}
+      # Ajustado para aceitar arquivos de saída de até ~450MB (471859200 bytes)
+      OFFICE_MAX_OUTPUT_BYTES: ${FILES_MAX_OUTPUT_BYTES:-471859200}
+      OFFICE_MAX_VALIDATION_PAGES: ${FILES_OFFICE_MAX_VALIDATION_PAGES:-100}
+
+      # Mapeamento de escrita do sistema para o espaço tmpfs liberado
+      HOME: /var/lib/libreoffice
+      XDG_CONFIG_HOME: /var/lib/libreoffice/.config
+      XDG_CACHE_HOME: /var/lib/libreoffice/.cache
+      GIO_MODULE_DIR: /tmp
+      SAL_USE_VCLPLUGIN: svp
+
+    tmpfs:
+      # Espaço limpo e isolado de 1GB EXCLUSIVO para as conversões e cache de arquivos de 400MB
+      - /tmp:rw,nosuid,nodev,size=1024m,mode=1777
+      # Espaço isolado de 48MB EXCLUSIVO para o perfil e travas de execução do LibreOffice
+      - /var/lib/libreoffice:rw,nosuid,nodev,size=48m,mode=1777
+      - /run:rw,nosuid,nodev,size=16m,mode=1777
+
+    volumes:
+      - office-exchange:/exchange
+
+    healthcheck:
+      test: [CMD, gosu, '1000:1000', python3, /opt/office-worker/health.py]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging: {driver: json-file, options: {max-size: '10m', max-file: '3'}}
+
+  proxy:
+    container_name: ${COMPOSE_PROJECT_NAME:-fl-portal-files}-proxy
+    build: {context: ., dockerfile: Dockerfile.proxy}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      FILES_TLS_AUTO_RENEW: ${FILES_TLS_AUTO_RENEW:-true}
+      FILES_TLS_COMMON_NAME: ${FILES_TLS_COMMON_NAME:-fl-portal-files.local}
+      FILES_TLS_DNS_NAMES: ${FILES_TLS_DNS_NAMES:-fl-portal-files.local}
+      FILES_TLS_RENEW_INTERVAL_SECONDS: ${FILES_TLS_RENEW_INTERVAL_SECONDS:-86400}
+      FILES_TLS_RENEW_BEFORE_DAYS: ${FILES_TLS_RENEW_BEFORE_DAYS:-30}
+      FILES_TLS_DAYS: ${FILES_TLS_DAYS:-397}
+      FILES_TLS_IP_ADDRESSES: ${FILES_TLS_IP_ADDRESSES:-}
+      FILES_TLS_CERT_FILE_CONTAINER: /etc/nginx/tls/fullchain.pem
+      FILES_TLS_KEY_FILE_CONTAINER: /etc/nginx/tls/privkey.pem
+    volumes:
+      - ${FILES_TLS_DIR:-./certs}:/etc/nginx/tls
+    depends_on: {files: {condition: service_healthy}}
+    logging: {driver: json-file, options: {max-size: '${LOG_MAX_SIZE:-20m}', max-file: '${LOG_MAX_FILE:-5}'}}
+
+volumes:
+  files-data:
+  office-exchange:
