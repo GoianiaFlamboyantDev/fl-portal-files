@@ -1,0 +1,17 @@
+{
+    "compose_files": "/srv/my_servers/fl-portal-files/docker-compose.yml,/srv/my_servers/fl-portal-files/docker-compose.http.yml",
+    "ports": {
+        "80/tcp": [
+            {
+                "HostIp": "0.0.0.0",
+                "HostPort": "80"
+            }
+        ],
+        "9443/tcp": [
+            {
+                "HostIp": "127.0.0.1",
+                "HostPort": "9443"
+            }
+        ]
+    }
+}
