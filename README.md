@@ -56,7 +56,7 @@ Quando FILES_LOG_DATABASE_URL usa srv-db_portal, configurar ALIAS_SRV_DB_PORTAL 
 
 ## Repositório e atualização do servidor
 
-Repositório oficial em https://github.com/Fundacao-Logosofica-BR/fl-portal-files.git, branch main. Instalação exige Git, Docker Compose, Node.js e npm. Configurar acesso SSH de leitura ao repositório ou CODE_UPDATE_GITHUB_TOKEN no ambiente do operador. Neste servidor, a URL HTTPS é resolvida pelo Git para o alias SSH github-fl-portal-files, com a chave de autenticação já cadastrada no GitHub.
+Repositório oficial em https://github.com/GoianiaFlamboyantDev/fl-portal-files.git, branch main. Instalação exige Git, Docker Compose, Node.js e npm. Configurar acesso SSH de leitura ao repositório ou CODE_UPDATE_GITHUB_TOKEN no ambiente do operador. Neste servidor, a URL HTTPS é resolvida pelo Git para o alias SSH github-fl-portal-files, com a chave de autenticação já cadastrada no GitHub.
 
 Para atualizar uma instalação existente
 

@@ -2,7 +2,7 @@
 
 ## Origem e autenticação
 
-Usar https://github.com/Fundacao-Logosofica-BR/fl-portal-files.git e branch main como defaults de web-server.sh e web-server-install.sh. O ambiente CODE_UPDATE_REPOSITORY_URL pode selecionar a URL SSH equivalente. Credenciais ficam fora do código e dos commits. Neste servidor, Git reescreve somente a URL desse repositório para o alias SSH github-fl-portal-files, com identidade já autorizada no GitHub.
+Usar https://github.com/GoianiaFlamboyantDev/fl-portal-files.git e branch main como defaults de web-server.sh e web-server-install.sh. O ambiente CODE_UPDATE_REPOSITORY_URL pode selecionar a URL SSH equivalente. Credenciais ficam fora do código e dos commits. Neste servidor, Git reescreve somente a URL desse repositório para o alias SSH github-fl-portal-files, com identidade já autorizada no GitHub.
 
 CODE_UPDATE_GITHUB_TOKEN é opcional para HTTPS. Transmitir o cabeçalho por configuração temporária de ambiente do Git, sem incluir o token na URL, argumentos ou configuração persistida do repositório.
 

@@ -2,7 +2,7 @@
 
 set -e
 
-REPOSITORY_URL=${CODE_UPDATE_REPOSITORY_URL:-https://github.com/Fundacao-Logosofica-BR/fl-portal-files.git}
+REPOSITORY_URL=${CODE_UPDATE_REPOSITORY_URL:-https://github.com/GoianiaFlamboyantDev/fl-portal-files.git}
 GITHUB_TOKEN=${CODE_UPDATE_GITHUB_TOKEN:-}
 DEFAULT_BRANCH=${CODE_UPDATE_DEFAULT_BRANCH:-main}
 TARGET_DIR_INPUT=${1:-}
